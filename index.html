@@ -1,71 +1,118 @@
 <!DOCTYPE html><html>
 <head>
-<title>JayDawgSlimm Alpha Terminal</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JayDawgSlimm Alpha Terminal</title><style>
+*{margin:0;padding:0;box-sizing:border-box}
+
 body{
 background:#000;
-color:white;
+color:#fff;
 font-family:Arial,sans-serif;
-margin:0;
-padding:0;
-}.header{
-padding:20px;
+padding-bottom:80px;
 }
 
+.page{display:none;padding:20px}
+.page.active{display:block}
+
 .value{
-font-size:56px;
+font-size:54px;
 font-weight:bold;
 }
 
-.gain{
-color:#00c805;
-font-size:22px;
-}
-
-.chart{
-height:250px;
-margin:20px;
-border-radius:20px;
-background:linear-gradient(180deg,#00c80533,#000);
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:24px;
-}
+.green{color:#00c805}
 
 .card{
 background:#111;
-margin:15px;
 padding:15px;
-border-radius:20px;
+margin-top:15px;
+border-radius:18px;
+border:1px solid #222;
 cursor:pointer;
 }
 
 .card:hover{
-border:1px solid #00c805;
+border-color:#00c805;
 }
 
-.symbol{
-font-size:28px;
-font-weight:bold;
+.nav{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+height:70px;
+background:#050505;
+display:flex;
+justify-content:space-around;
+align-items:center;
+border-top:1px solid #222;
 }
-</style>
 
-</head><body><div class="header">
+.nav button{
+background:none;
+border:none;
+color:white;
+font-size:16px;
+}
+
+.chart{
+height:220px;
+margin-top:20px;
+border-radius:18px;
+background:linear-gradient(180deg,#00c80555,#000);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+}
+</style></head><body><div id="home" class="page active">
 <div class="value">$1,006.23</div>
-<div class="gain">▲ Alpha Terminal Online</div>
-</div><div class="chart">
-LIVE PORTFOLIO AREA
-</div><div class="card" onclick="alert('NVDA Terminal Coming Soon')">
-<div class="symbol">NVDA</div>
-</div><div class="card" onclick="alert('AMD Terminal Coming Soon')">
-<div class="symbol">AMD</div>
-</div><div class="card" onclick="alert('XRP Terminal Coming Soon')">
-<div class="symbol">XRP</div>
+<div class="green">▲ Alpha Terminal Online</div><div class="chart">
+Portfolio Chart
+</div><div class="card">Today's Movers</div>
+<div class="card">Market Status</div>
+</div><div id="portfolio" class="page">
+<h1>Portfolio</h1><div class="card" onclick="stock('NVDA')">NVDA</div>
+<div class="card" onclick="stock('AMD')">AMD</div>
+<div class="card" onclick="stock('AVGO')">AVGO</div>
+<div class="card" onclick="stock('TSLA')">TSLA</div>
+</div><div id="crypto" class="page">
+<h1>Crypto War Room</h1><div class="card">XRP</div>
+<div class="card">DOGE</div>
+<div class="card">BTC</div>
+<div class="card">ETH</div>
+<div class="card">PEPE</div>
+</div><div id="ai" class="page">
+<h1>AI Radar</h1><div class="card">IONQ</div>
+<div class="card">IREN</div>
+<div class="card">APLD</div>
+<div class="card">SMCI</div>
+</div><div id="scanner" class="page">
+<h1>Scanner</h1><div class="card">AI Breakouts</div>
+<div class="card">Volume Alerts</div>
+<div class="card">Earnings Radar</div>
+</div><div class="nav">
+<button onclick="show('home')">🏠</button>
+<button onclick="show('portfolio')">📈</button>
+<button onclick="show('crypto')">₿</button>
+<button onclick="show('ai')">🤖</button>
+<button onclick="show('scanner')">🔍</button>
 </div><script>
-setInterval(()=>{
-document.title="🚀 Alpha Terminal";
-},1000);
+
+function show(page){
+
+document.querySelectorAll('.page')
+.forEach(p=>p.classList.remove('active'));
+
+document.getElementById(page)
+.classList.add('active');
+
+}
+
+function stock(symbol){
+
+alert(symbol + " Terminal Coming Soon");
+
+}
+
 </script></body>
 </html>
